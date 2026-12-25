@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191822">
+  <meta name="description" content="Met Marcel op pad. Een vliegende terreinwagen, een cameraschuwe grizzly en een wandelrobot. Niks aan de hand!">
+  <meta property="og:image" content="https://stijnverwoerd.github.io/marcel-niks-aan-de-hand/beelden/poster.jpg">
+  <title>Marcel — Niks aan de hand!</title>
+  <link rel="icon" type="image/webp" href="beelden/lach.webp">
+  <link rel="preload" as="font" href="bangers.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="barlow-condensed.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3q0-2 2-1l15 9q1.5 1 0 2L7 22q-2 1-2-1Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M10 16H8l-3 3q-4 3-4-2L3 8q1-4 5-3l4 1 4-1q4-1 5 3l2 9q0 5-4 2l-3-3zM5 11h5m-2.5-2.5v5M15 12h.2M18 10h.2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 4q8 8 0 16"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="M16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-big" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-small" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5v14m9-14v14" stroke-width="5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v7h7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10l10-8 10 8v11h-7v-8H9v8H2Z"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M2 7h5l2-4h6l2 4h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M15 1L4 14h7l-2 9 11-13h-7Z" fill="currentColor"/></symbol>
+  </svg>
+  <main id="app">
+    <canvas id="game" aria-label="Marcel in 3D" hidden></canvas>
+    <section id="home">
+      <div class="sky"></div>
+      <div class="dust"></div>
+      <img class="drone" src="beelden/drone.svg" alt="">
+      <div class="marcel" aria-hidden="true">
+        <img class="body" src="beelden/avonturier.svg" alt="">
+        <img class="face" src="beelden/marcel.webp" alt="">
+        <svg class="shine" viewBox="0 0 100 90"><path d="M7 64L43 5l17 11zM23 70l58-33 10 21zM33 80l46-8-3 14z" stroke="#191822" fill="#ffce27" stroke-width="5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="grain"></div>
+      <div class="menu">
+        <h1 class="logo"><img src="beelden/logo.svg" alt="Marcel"><span>Niks aan de hand!</span></h1>
+        <nav class="stack" aria-label="Hoofdmenu">
+          <button class="slab go" id="start"><svg><use href="#i-play"/></svg><span>Spelen</span></button>
+          <button class="slab" id="chapters"><svg><use href="#i-map"/></svg>Hoofdstukken</button>
+          <button class="slab" id="help"><svg><use href="#i-pad"/></svg>Besturing</button>
+        </nav>
+      </div>
+    </section>
+    <div id="intro" hidden>
+      <div class="lamp"></div>
+      <img src="beelden/kalm.webp" alt="">
+      <div class="morning">
+        <strong>06:00 <span>•</span> Appartement van Marcel</strong>
+        <h2>Roodlichttherapie</h2>
+        <div class="load"><div></div></div>
+        <p>Vitamine D: 847% &nbsp; • &nbsp; Zin in avontuur: maximaal</p>
+        <p>“Even een frisse neus halen.”</p>
+      </div>
+      <button id="skip" class="slab go">Overslaan <svg><use href="#i-play"/></svg></button>
+    </div>
+    <div id="hud" hidden>
+      <div id="mission">
+        <div id="place"></div>
+        <div class="task"><b id="task"></b><span id="score"></span></div>
+        <div class="track"><div id="progress"></div></div>
+      </div>
+      <div id="banner" hidden><span></span><h2></h2></div>
+      <div id="waypoint"><svg><use href="#i-pin"/></svg><span></span></div>
+      <div id="tips"></div>
+      <div id="say" hidden><img alt="" src="beelden/lach.webp"><div></div></div>
+      <div id="prompt" hidden></div>
+      <div id="meter">
+        <div><svg><use href="#i-bolt"/></svg><i id="energy"></i><b id="items"></b></div>
+        <strong id="speed"></strong>
+      </div>
+      <div id="keys"></div>
+      <div id="droneView" hidden><b>● &nbsp; DRONE</b><i></i></div>
+      <div id="flash"></div>
+      <div id="touch">
+        <div id="stick"><div></div></div>
+        <div id="touchButtons"></div>
+      </div>
+    </div>
+    <div id="tools">
+      <button id="audio" class="circle" aria-label="Geluid uit"><svg><use href="#i-sound"/></svg></button>
+      <button id="screen" class="circle" aria-label="Volledig scherm"><svg><use href="#i-big"/></svg></button>
+      <button id="pause" class="circle" aria-label="Pauzeren" hidden><svg><use href="#i-pause"/></svg></button>
+    </div>
+    <div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+    <div id="loading" hidden><img src="beelden/grijns.webp" alt=""><b>Even opstarten…</b></div>
+    <noscript>Schakel JavaScript in om Marcel op pad te sturen.</noscript>
+  </main>
+  <script type="module" src="spel.js"></script>
+</body>
+</html>

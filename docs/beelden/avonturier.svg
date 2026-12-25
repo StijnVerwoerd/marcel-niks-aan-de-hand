@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 960" fill="none" stroke="#1b1921" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shirt" x2=".35" y2="1">
+      <stop stop-color="#b39a70"/><stop offset=".52" stop-color="#8a7753"/><stop offset="1" stop-color="#5a5039"/>
+    </linearGradient>
+    <linearGradient id="pack" x2="1" y2=".6">
+      <stop stop-color="#566162"/><stop offset="1" stop-color="#29333a"/>
+    </linearGradient>
+    <linearGradient id="arm" x2=".8" y2="1">
+      <stop stop-color="#c1a06f"/><stop offset="1" stop-color="#68583a"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" x2=".3" y2="1">
+      <stop stop-color="#ffc38e"/><stop offset=".52" stop-color="#f8a976"/><stop offset="1" stop-color="#d47b50"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".48" y2="1">
+      <stop stop-color="#75dae0"/><stop offset=".28" stop-color="#36839d"/><stop offset=".5" stop-color="#15344c"/><stop offset=".84" stop-color="#172233"/><stop offset="1" stop-color="#584977"/>
+    </linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle r="1.7" fill="#171920" opacity=".34" stroke="none"/>
+    </pattern>
+    <g id="clip">
+      <rect x="-44" y="-25" width="88" height="53" rx="7" fill="#91958b"/>
+      <rect x="-33" y="-15" width="66" height="32" rx="2" fill="#1e2329"/>
+      <path d="M-39-15v-4h76" stroke="#dfdeca" stroke-width="3"/>
+      <path d="M-29 1h58v75l-57 3z" fill="#373739"/>
+      <path d="M-19 9v58m10-58v58M1 9v58m10-58v58m10-58v58" stroke="#53534c" stroke-width="3"/>
+      <path d="M-27 56l10-17 42-9v28" fill="url(#dots)" stroke="none"/>
+    </g>
+  </defs>
+  <!-- Canvas rucksack, roll and side pocket -->
+  <path fill="#343a3b" d="M91 766L69 582q-4-95 63-118 38-15 135-3l75 168z"/>
+  <path fill="url(#pack)" d="M468 426q196-44 259 22 42 46 64 259l23 271H471Z" stroke-width="10"/>
+  <path fill="#db592b" d="M547 443q134-39 174 34c31 64 40 158 39 186l-169-31Z"/>
+  <path fill="#ff8f35" stroke="none" d="M697 458q-25-37-141-8l35 56 60-8-20-10 48-21 25 22Z"/>
+  <path fill="#2c3439" d="M603 501q62-20 133-2l14 46q-82-9-112 13Z"/>
+  <path d="M679 533l30-4 34 3" stroke="#6b7065" stroke-width="5"/>
+  <path fill="#41464a" d="M704 685l91-25q18-1 20 24l21 207q10 40-68 51Z"/>
+  <path fill="#e6762f" d="M777 670l17-4 8 3 28 213-25 16Z"/>
+  <!-- Shirt and left sleeve -->
+  <path fill="url(#shirt)" stroke-width="10" d="M276 474l-90 26c-51 8-83 43-97 87l-22 115-27 95-1 32-19 48L4 969h694l18-205q-2-170-81-227l-123-49-25-47Z"/>
+  <path fill="#544833" stroke="none" d="M23 940l91-187 6-84 50 89-28 33 51-18-22 26 45 4-45 26 27 9-81 24 46 30-10 83H18Z"/>
+  <path fill="#c6a674" stroke="none" d="M40 849l13-60 40-182 41-56-24 110 25 44-28-18-1 59-22-21 6 46 13 6Z"/>
+  <path fill="#ffe395" stroke="none" d="M71 705l24-114q10-53 77-75l-26 16-31 34-17 64Z"/>
+  <path fill="url(#dots)" stroke="none" d="M15 952l63-89-5-42 30-48-36 19 14-37-35 47zM371 785l123-56 198 16v226H385l-21-83 87-42z"/>
+  <path stroke-width="4" d="M40 807l45-37m-24 32 60-31m-34-72 26 44m-38 159 32-45m-26 57 30-26M158 691q14 80-30 137l-22 140"/>
+  <path fill="#554934" d="M625 667l-20 199-58 94H268l-22-221 47 49-18-162 185-100Z" stroke="none"/>
+  <path fill="url(#arm)" d="M565 543q70-36 110 14 60 72 69 151l41 118-2 137H488l18-45-21-23 23-38-11-36 27-32-3-93q2-118 44-153Z"/>
+  <path fill="#6d5f40" stroke="none" d="M539 705l12-64 32-58-9 68 45-23-32 58 16 132-38-31-13 68-40-29 19-30Z"/>
+  <path fill="#e4b776" stroke="none" d="M602 539q60-18 98 76l-33-34 7 11Z"/>
+  <path stroke-width="3.5" d="M567 584q-38 50-31 190m-13-77 16-35m-39 163 49 14"/>
+  <!-- Neck and collar -->
+  <path fill="#5f2d23" d="M244 475l60 226 153-243Z"/>
+  <path fill="url(#skin)" d="M284 337l-11 149q-9 15 26 58l41 17 81-18 59-78-7-150Z"/>
+  <path fill="#9d4b37" stroke="none" d="M287 397l-9 77 17 51 24-2 7 19 14-24 92-41-34 41 70-52-12-73Z"/>
+  <path fill="#552f26" stroke="none" d="M278 457l17 43 50 13 59-35-16 4 57-55Z"/>
+  <path d="M306 539q41 24 116-6M430 460l-44 75" stroke-width="4"/>
+  <path fill="#66553b" d="M275 443l-37 20-40 157 83-35 18 42 9 89 21-70q-51-90-54-203Z"/>
+  <path fill="#b49461" d="M272 432l-37 22-55 134 85-30 32 50q-28-111-25-176Z"/>
+  <path d="M263 448l-20 14-47 111 65-22" stroke-width="3"/>
+  <path fill="#ffe2a1" d="M240 458l-45 105 53-96 15-17Z" stroke="none"/>
+  <path fill="#463e2e" d="M482 425l64 174-123-28-86 93-13 317h-44l13-330Z"/>
+  <path fill="#ae9163" d="M478 416l39 35 28 137-116-40-130 110q55-78 111-138Z"/>
+  <path fill="#d2b37d" d="M428 531l51-100 31 26 11 67-13-38Z" stroke="none"/>
+  <path d="M481 433l27 25 26 115-107-35-79 74M425 546l-14-26m-98 144-8 209" stroke-width="3"/>
+  <path fill="#e2c697" d="M316 690a9 10 0 1 0-1 0m-4 84a9 10 0 1 0-1 0" stroke-width="4"/>
+  <path fill="#88704e" d="M157 700l106 10-6 146-95-13Z"/>
+  <path fill="#9a8358" d="M152 692l115 9-6 48-51 6-57-20Z"/>
+  <path fill="#ded3ad" d="M207 718a8 8 0 1 0 1 0"/>
+  <!-- Backpack straps -->
+  <path fill="url(#pack)" d="M222 458q-48 12-84 108c-39 104-31 243-46 312l71-1q-2-266 63-351l18-77Z"/>
+  <path fill="#171d24" stroke="none" d="M156 778l-48 19 9-106 10 4 27-115 30 55-16 25Z"/>
+  <path d="M129 705q16-151 84-232" stroke="#818270" stroke-width="7"/>
+  <path d="M149 640q24-120 62-146" stroke="#171c26" stroke-width="4" stroke-dasharray="8 8"/>
+  <path d="M146 591l25-70 31 17-28 63Z" fill="#df6128"/>
+  <use href="#clip" transform="translate(137 721) rotate(6) scale(.8)"/>
+  <path fill="url(#pack)" stroke-width="8" d="M493 447c118 6 143 42 148 83-90 22-120 218-104 453H422c-43-241 42-412 94-453Z"/>
+  <path fill="#232730" stroke="none" d="M523 951l8-241 52-165 52-16c-38-12-106 67-122 154l-35 25-35-43-21 112 46 152Z"/>
+  <path d="M449 723q25-197 147-225" stroke="#83928a" stroke-width="8"/>
+  <path d="M470 693q36-166 135-187" stroke="#20252c" stroke-width="5" stroke-dasharray="8 8"/>
+  <path fill="#cc4c28" d="M479 591l35-55 51 24-34 64Z"/>
+  <path fill="#f98d32" stroke="none" d="M488 588l27-45 41 21-18 35-12-25-21 24Z"/>
+  <path fill="#ffd888" stroke-width="4" d="M507 584l20-10 4 21Z"/>
+  <use href="#clip" transform="translate(481 708) rotate(9) scale(1.13)"/>
+  <path d="M439 806l80 8-2 71-80-9Z" fill="#171e28"/>
+  <path d="M178 537Q165 653 213 842l23 3q-59-247-38-344ZM519 488Q453 541 350 839l32 6q78-245 153-348Z" fill="#303038"/>
+  <path d="M186 552l23 202m306-248q-59 70-136 292" stroke="#9e8d72" stroke-width="3" stroke-dasharray="6 8"/>
+  <!-- Camera -->
+  <g transform="translate(135 820) rotate(-7 151 105)">
+    <path d="M85 35V8h20L122-9h72l17 39 83 11 8 116-13 20-258-2-20-18V38Z" fill="#232931"/>
+    <rect x="21" y="12" width="49" height="24" rx="6" fill="#4a5051"/>
+    <rect x="246" y="4" width="35" height="38" rx="6" fill="#55616a"/>
+    <path fill="#56636b" d="M15 34h81L116-4h68l18 37h89l-16 19H5Z"/>
+    <path fill="#1c1c25" d="M0 50l263-1 13 128H0Z"/>
+    <path d="M130 6h48l13 22h-77Z" fill="#97a29c"/>
+    <path d="M14 72l38-5 5 96H4Z" fill="#414851"/>
+    <circle cx="238" cy="73" r="10" fill="#dc5230"/>
+    <path d="M6 49h254m23 10 4 93" stroke-width="3" stroke="#a8b2aa"/>
+    <ellipse cx="145" cy="114" rx="79" ry="78" fill="#45505a"/>
+    <path d="M137 41h-28C17 51 39 198 126 197l37-6c77-28 63-145-26-150Z" fill="#303843"/>
+    <ellipse cx="109" cy="120" rx="74" ry="77" fill="#505962"/>
+    <ellipse cx="106" cy="121" rx="62" ry="65" fill="#17191e" stroke="#cf612f" stroke-width="4"/>
+    <ellipse cx="104" cy="122" rx="49" ry="52" fill="url(#glass)"/>
+    <path d="M79 107q15-24 36-21" stroke="#d4ffff" stroke-width="8"/>
+    <circle cx="128" cy="91" r="6" fill="white" stroke="none"/>
+  </g>
+  <!-- Rolled-up sleeve and thumb -->
+  <path fill="url(#shirt)" stroke-width="9" d="M540 966l-12-74 12-42 7-64 181-28 34 65 23 24 14 74 31 53Z"/>
+  <path fill="#524732" stroke="none" d="M551 931l58-33 86 55-49-2 21 18H548Zm38-62 123 26-28-37 66-5-24-54-165 22Z"/>
+  <path d="M554 882l104 33-27 11m130-60-44 2" stroke-width="4"/>
+  <path fill="#b49667" d="M535 863l-5-90 196-41 37 96-85 28-83 14Z"/>
+  <path d="M541 819l28 39 103-13 79-24-25-62-64 19Z" fill="#836a46" stroke-width="4"/>
+  <path d="M574 843l130-25" stroke="#4d402b" stroke-width="4" stroke-dasharray="10 8"/>
+  <path fill="#b28a58" d="M703 785a12 12 0 1 0 1 0" stroke-width="5"/>
+  <path stroke-width="9" fill="url(#skin)" d="M579 812l-14-42c-21-13-38-33-43-53-4-12-17-47-10-66 1-17 8-27 27-34l57-40q23-19 28-43l5-44c2-12 9-22 23-17 32 8 33 49 27 76l-13 44 43-5c39 0 59 22 47 53 16 13 11 39-2 49 10 19 1 40-12 47-5 17-22 28-42 35l-59 26Z"/>
+  <path fill="#bb603e" stroke="none" d="M521 690l41 36 39 9-53-3 72 39-3-20 69-2 31-23 29-20-11 29-41 34-114 37-3-17 28-9-34-18-38-34Z"/>
+  <path fill="#ffce91" stroke="none" d="M516 677l2-32 14-16 66-44 27-29-12 34-76 58Z"/>
+  <path d="M671 595l-53 11c-43 9-38 53-7 54l70-7 45 3m-110 6c-24 9-13 41 10 41l68-6 31 5m-91 2c-15 12 3 34 18 35l66-9m-64 11c-2 15 13 22 25 21m74-121-11-9m12 60-10-7m-2 51-10-10" stroke-width="5.5"/>
+  <path fill="#c06545" stroke="none" d="M594 634q18 17 54 11l50-2-40 10-47 3ZM606 677q23 15 90 5l-43 14-28 3ZM632 716q32 16 94-1l-20 12-49 10Z"/>
+  <path d="M581 619q-34 31-17 68m15-34q-3 22 12 55m-70-40 20-22m80-78 17-4m-23 14 15-5m13-63q9 7 24 5" stroke-width="3"/>
+  <path d="M649 485q-8 3-10 20 14 7 26 3l-5-17Z" fill="#ffcb9f" stroke="#b65c39" stroke-width="2.5"/>
+  <path d="M597 627q11-17 39-15m-18 60 48-7m-25 47 36-3" stroke="#ffd29b" stroke-width="7"/>
+  <path d="M726 604l12 12-36-14Z" fill="#ffe294" stroke="none"/>
+  <path fill="url(#dots)" stroke="none" d="M531 712l46 31 49-9-13 22 30 19-56 17Z"/>
+</svg>

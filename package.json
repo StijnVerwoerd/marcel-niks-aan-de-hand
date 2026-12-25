@@ -1,0 +1,25 @@
+{
+  "name": "marcel-niks-aan-de-hand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "python3 -m http.server 4818 --bind 127.0.0.1 --directory docs",
+    "model": "node tools/model.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource/barlow": "^5.2.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.3.0",
+    "@gltf-transform/extensions": "4.3.0",
+    "@gltf-transform/functions": "4.3.0",
+    "esbuild": "0.28.1",
+    "meshoptimizer": "0.22.0",
+    "sharp": "^0.34.3"
+  }
+}
