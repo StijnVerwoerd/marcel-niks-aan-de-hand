@@ -89,12 +89,12 @@ export function adventure(level,renderer,marcel,audio,finish){
   }
   let face=0,faceTime=0,stride=0,spin=0,flips=0,crashOnLanding=false,shake=0,
     shock=0,roll=0,airTime=0,crashes=0,shutter=false,orbit=0,pitch=0,orbitHold=0,
-    film=false,done=false,step=0,dust=0,stuck=0
+    film=false,done=false,step=0,dust=0,stuck=0,pan=0,flyby=false
   const focus=new T.Vector3(), look=new T.Vector3()
   function seat(){
     const root=marcel.root
     ;(mech?mech.chest:chassis).add(root)
-    if(car)root.position.set(-.42,.253,-.34)
+    if(car)root.position.set(-.42,.253,-.066)
     if(mech)root.position.set(0,.15,-.41)
     if(board)root.position.set(0,g.mode==='board'?.218:0,0)
   }
@@ -116,7 +116,8 @@ export function adventure(level,renderer,marcel,audio,finish){
     g.s=g.index?stops[g.index-1].s+6:0
     g.x=path(g.s)
     g.yaw=atan2(path(g.s+10)-g.x,10)
-    g.speed=g.vy=g.alt=orbit=pitch=airTime=spin=flips=roll=0
+    g.speed=g.vy=g.alt=orbit=pitch=airTime=spin=flips=roll=pan=0
+    flyby=false
     crashOnLanding=g.crashed=false
     stuck=0
   }
@@ -168,9 +169,28 @@ export function adventure(level,renderer,marcel,audio,finish){
       shot.lookAt(x+(level===2?-.7:6),shot.position.y+1.6,-track.end-32)
       atmosphere(shot,g.time)
     }
+    // At the summit Marcel takes a selfie, on the side opposite the sun.
+    // Place the 3D model in camera space so the postcard works on a tall phone too.
+    const side=level===2?1:-1
+    const rig=marcel.root
+    let selfie
+    if(!point){
+      selfie=group(scene)
+      selfie.position.copy(shot.position)
+      selfie.quaternion.copy(shot.quaternion)
+      selfie.add(rig)
+      rig.position.set(side*.298,-1.545,-1.19)
+      rig.rotation.y=PI-side*.39
+      marcel.pose('walk',0,0,0,false,0)
+    }
     const saved=pilot.visible
     pilot.visible=scout.body.visible=ring.visible=blob.visible=false
     renderer.render(scene,shot)
+    if(selfie){
+      rig.rotation.y=0
+      seat()
+      selfie.removeFromParent()
+    }
     pilot.visible=saved
     const canvas=document.createElement('canvas')
     canvas.width=768;canvas.height=480
@@ -390,15 +410,19 @@ export function adventure(level,renderer,marcel,audio,finish){
     orbitHold-=dt
     if(input.dx||input.dy||input.drag)orbitHold=1.15
     if(orbitHold<=0&&abs(p.speed)>.5){orbit=damp(wrap(orbit),0,3,dt);pitch=damp(pitch,0,3,dt)}
-    const angle=p.yaw+orbit
+    // Staying still with Genieten held turns the chase camera around to Marcel.
+    if(g.slow && !input.gas && !input.drag && !g.drone && abs(p.speed)<.48)flyby=true
+    if(!g.slow||input.drag||input.gas||g.drone)flyby=false
+    pan=damp(pan,flyby?1:0,flyby?2.16:6,dt)
+    const angle=p.yaw+orbit+pan*2.88
     const extra=p.alt*(g.drone?1:.76)
     const targetY=height(p.x,p.s)+extra
-    const distance=view.view*(camera.aspect<1?1.46:1)
+    const distance=view.view*(camera.aspect<1?1.46:1)*(1-pan*(car?.47:mech?.44:.51))
     const cx=p.x-sin(angle)*distance*cos(pitch),cs=p.s-cos(angle)*distance*cos(pitch)
-    const eye=max(height(cx,cs)+1.35,targetY+view.eye+sin(pitch)*distance)
-    const ahead=g.drone?3:mech?4:car?4:2.41
+    const eye=max(height(cx,cs)+1.35,targetY+view.eye*(1-.34*pan)+sin(pitch)*distance)
+    const ahead=(g.drone?3:mech?4:car?4:2.41)*(1-pan)
     const tx=p.x+sin(angle)*ahead, ts=p.s+cos(angle)*ahead
-    const center=g.drone?-.39:mech?2.51:car?1.39:1.1
+    const center=g.drone?-.39:mech?2.51+pan:car?1.39+pan*.27:1.1+pan*.26
     look.set(tx,targetY+center+clamp(height(tx,ts)-height(p.x,p.s),-1.11,1.81)*.72,-ts)
     if(!film)focus.copy(look)
     focus.lerp(look,1-Math.exp(-dt*29))

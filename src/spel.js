@@ -135,7 +135,7 @@ function help(){
   menu('help','Besturing',`${touch?'<p class="phone">Houd de duimstick omhoog om vooruit te gaan. Bedien met je rechterduim de actieknoppen. Je kunt je telefoon ook draaien.</p>':''}<table>
     <thead><tr><th>Actie</th>${touch?'<th>Aanraken</th>':'<th>Toetsenbord</th><th>Controller</th>'}</tr></thead>
     <tbody>${actions.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <p>Houd ‘Bizar’ vast voor een boost. Pak snacks voor extra energie. Houd ‘Genieten’ vast om het rustig aan te doen.</p>
+    <p>Houd ‘Bizar’ vast voor een boost. Pak snacks voor extra energie. Sta even stil en houd ‘Genieten’ vast om Marcel van voren te zien.</p>
     ${touch?'':'<p>Op een aanraakscherm stuur je met de linkerduim en gebruik je de knoppen rechts. Veeg om rond te kijken.</p>'}`,
     run?pause:close)
 }

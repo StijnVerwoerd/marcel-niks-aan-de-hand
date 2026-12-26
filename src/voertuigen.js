@@ -1,3 +1,4 @@
+import { TorusGeometry } from 'three'
 import { Parts, group, dark, honey, ice, flame, PI, sin } from './vormen.js'
 
 const steel=0x5b636b, glass=0x25445b, rubber=0x262433, chrome=0xb6b8a7
@@ -66,6 +67,11 @@ export function terreinwagen(parent) {
       .box(dark,s*.48,2.64,1.77,.075,.446,.09)
     for(let i=0;i<2;i++)van.barrel(ice,s*(.24+i*.41),2.52,-.53,.287,.17,.287,PI/2)
   }
+  const steering=new TorusGeometry(.216,.032,6,16)
+  van.part(steering,rubber,-.42,1.399,-.68,1,1,1,.28)
+    .box(steel,-.42,1.398,-.68,.431,.046,.048)
+    .barrel(rubber,-.42,1.383,-.761,.12,.246,.12,PI/2)
+    .box(steel,-.42,1.289,-.71,.045,.211,.044,.28)
   van.add(body)
   return {body,animate(t,stride,speed,air,turn) {
     for(const w of wheels){

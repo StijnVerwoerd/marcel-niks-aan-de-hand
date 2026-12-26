@@ -95,8 +95,8 @@ export async function marcel() {
     bag.visible=!seated
     for(const {s,shoulder,elbow,thigh,knee} of sides) {
       const phase=s*sin(stride)
-      shoulder.rotation.set(seated?-1.1:phase*.83*walk-.1,0,-s*(air?.31:boarding?.67:1.415-.09*walk))
-      elbow.rotation.y=-s*(air?.08:.2+.76*walk)
+      shoulder.rotation.set(seated?-.95:phase*.83*walk-.1,0,-s*(seated?1.49:air?.31:boarding?.67:1.415-.09*walk))
+      elbow.rotation.set(1.09,-s*(seated?.59:air?.08:.2+.76*walk),0,'YXZ')
       thigh.rotation.x=seated?-1.48:boarding?-.44:air?-.62+s*.42:-.74*walk*phase
       knee.rotation.x=seated?1.4:boarding?.83:air?.85:walk*(.29+.79*Math.max(0,-s*sin(stride+1)))
     }

@@ -16,6 +16,7 @@ export function controls({active,menu,pause,change}){
   const knob=document.querySelector('#stick div')
   const stick=knob.parentNode
   const canvas=document.querySelector('#game')
+  let canReadPads=typeof navigator.getGamepads==='function'
   function setMode(m){
     if(mode===m)return
     mode=m
@@ -81,6 +82,10 @@ export function controls({active,menu,pause,change}){
   stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);moveStick(e)}
   stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))moveStick(e)}
   stick.onlostpointercapture=()=>{turn=gas=0;knob.style.transform=''}
+  document.querySelector('#prompt').onpointerdown=e=>{
+    const action=e.currentTarget.dataset.key
+    if(action)once[action]=true
+  }
   document.querySelector('#touchButtons').onpointerdown=e=>{
     const el=e.target.closest('button')
     if(!el)return
@@ -98,7 +103,11 @@ export function controls({active,menu,pause,change}){
   window.addEventListener('pointercancel',release,true)
   function read(dt) {
     let horizontal=turn, vertical=gas
-    const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected)
+    let pad
+    if(canReadPads){
+      try{pad=Array.from(navigator.getGamepads()).find(p=>p?.connected)}
+      catch{canReadPads=false}
+    }
     const down={...held}
     if(pad) {
       const axis=i=>Math.abs(pad.axes[i])>.17 ? pad.axes[i] : 0

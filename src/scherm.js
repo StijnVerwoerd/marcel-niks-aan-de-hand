@@ -14,7 +14,7 @@ const tasks={photo:'Fotografeer de ',board:'Pak je snowboard',finish:'Bereik het
 
 export function HUD(level,info,count){
   const project=new Vector3()
-  let cached='',hint='',speech=0,display=0,view='',gesture=''
+  let cached='',hint='',speech=0,display=0,view=''
   const sayEl=el('say'), tip=el('tips'), prompt=el('prompt'), pin=el('waypoint')
   el('place').innerHTML=`${icon('pin')} ${info.location}`
   const banner=el('banner')
@@ -72,16 +72,11 @@ export function HUD(level,info,count){
     else if(time>2.55 && index===0 && (time<10||Math.abs(g.speed)<.5)){
       guide=level===0?'Volg het zandpad naar de schans!':level===1?'Ga dichterbij of vlieg met je drone.':'Gebruik je schokgolf bij de rotsen.'
     }else if(type==='board' && index===4)guide='Stuur door de poorten naar het dal.'
-    if(mode==='touch'){
-      const current=crashed||msg&&stop.kind&&!broken?'use':broken||msg&&stop.type==='block'&&!drone?'shock':drone&&msg?'fly':''
-      if(current!==gesture||!el('touchButtons').querySelector('.now')){
-        gesture=current
-        el('touchButtons').querySelectorAll('button').forEach(btn=>btn.classList.toggle('now',btn.dataset.key===gesture))
-      }
-    }
     if(hint!==msg){
       prompt.innerHTML=hint=msg
       prompt.hidden=!msg
+      prompt.dataset.key=crashed||msg&&stop.kind&&!broken?'use':broken||msg&&stop.type==='block'&&!drone?'shock':drone&&msg?'fly':''
+      el('touchButtons').querySelectorAll('button').forEach(btn=>btn.classList.toggle('now',btn.dataset.key===prompt.dataset.key))
     }
     tip.hidden=!guide||!!msg||!!g.slow
     if(tip.textContent!==guide)tip.textContent=guide
