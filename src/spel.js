@@ -1,8 +1,8 @@
-import { WebGLRenderer } from 'three'
+import { WebGLRenderer, PCFSoftShadowMap } from 'three'
 import { marcel } from './marcel.js'
 import { sound } from './geluid.js'
 import { controls } from './besturing.js'
-import { el, icon } from './scherm.js'
+import { el, icon, greetings } from './scherm.js'
 import { chapters } from './wereld.js'
 import { adventure } from './avontuur.js'
 
@@ -11,6 +11,7 @@ const save=(key,value)=>{try{localStorage.setItem('marcel.'+key,value)}catch{}}
 let level=0, run, renderer, model, phase='home', previous=0, introStart=0, ready=false
 let back, activeMenu='', renderScale=1, avgFrame=16, sampleCount=0
 const audio=sound(saved('sound')!=='0')
+const options={assist:saved('assist')!=='0',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches}
 const active=()=>phase==='game'&&!activeMenu
 const input=controls({active,menu:navigate,pause:togglePause,change:inputMode})
 const panel=el('panel')
@@ -36,6 +37,17 @@ function soundButton(){
 }
 soundButton()
 el('audio').onclick=()=>{save('sound',audio.toggle()?1:0);soundButton()}
+let phrase=0, greetingTimer
+el('speak').onclick=()=>{
+  const word=greetings[phrase++%greetings.length]
+  const bubble=el('greeting')
+  bubble.dataset.sound=word.toLowerCase()
+  audio.speak(bubble.dataset.sound)
+  bubble.hidden=false
+  bubble.firstElementChild.textContent=word+'!'
+  clearTimeout(greetingTimer)
+  greetingTimer=setTimeout(()=>bubble.hidden=true,1700)
+}
 el('screen').hidden=!document.fullscreenEnabled
 el('screen').onclick=async()=>{
   try{
@@ -50,7 +62,8 @@ document.addEventListener('fullscreenchange',()=>{
 function navigate(action){
   if(phase==='loading')return
   const buttons=[...(activeMenu?panel:phase==='intro'?el('intro'):el('home'))
-    .querySelectorAll('button:not(.close)')].filter(n=>n.offsetWidth)
+    .querySelectorAll('button:not(.close,#speak)')].filter(n=>n.offsetWidth)
+  if(phase==='home'&&!activeMenu)buttons.push(el('speak'))
   if(!buttons.length)return
   const current=document.querySelector('.pad-focus')
   const index=buttons.indexOf(current)
@@ -89,6 +102,7 @@ function home(){
 function menu(name,heading,content,escape=close){
   clear()
   audio.motor(null)
+  audio.hush()
   activeMenu=name
   el('modal').hidden=false
   el('home').inert=true
@@ -108,7 +122,9 @@ function help(){
   const touch=input.mode==='touch'
   const rows=[
     ['Sturen en bewegen','WASD / pijlen','Linkerstick'],
+    ['Gas / remmen','W / S','R2 / L2'],
     ['Rondkijken','Slepen','Rechterstick'],
+    ['Camera centreren','V / dubbelklik','R3'],
     ['Fantastisch! Springen / stijgen','Spatie','Kruis'],
     ['Bizar! Extra snelheid','Shift','Vierkant'],
     ['Precies! Repareren / foto','E','Driehoek'],
@@ -122,8 +138,9 @@ function help(){
   const actions=touch?[
     ['Sturen en bewegen','Duimstick links'],
     ['Rondkijken','Veeg over het beeld'],
+    ['Camera centreren','Dubbeltik op het beeld'],
     ['Springen / stijgen','Sprong of Raket'],
-    ['Extra snelheid','Bizar'],
+    ['Extra snelheid','Boost'],
     ['Auto repareren','Herstel'],
     ['Foto maken','Foto'],
     ['Camera resetten / rotsen breken','Schokgolf'],
@@ -135,7 +152,8 @@ function help(){
   menu('help','Besturing',`${touch?'<p class="phone">Houd de duimstick omhoog om vooruit te gaan. Bedien met je rechterduim de actieknoppen. Je kunt je telefoon ook draaien.</p>':''}<table>
     <thead><tr><th>Actie</th>${touch?'<th>Aanraken</th>':'<th>Toetsenbord</th><th>Controller</th>'}</tr></thead>
     <tbody>${actions.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <p>Houd ‘Bizar’ vast voor een boost. Pak snacks voor extra energie. Sta even stil en houd ‘Genieten’ vast om Marcel van voren te zien.</p>
+    <p>Houd ‘Boost’ vast voor extra snelheid. Pak snacks voor energie. Sta even stil en houd ‘Genieten’ vast om Marcel te laten zwaaien tijdens de wandeling.</p>
+    <p>Stuurhulp volgt het pad als je recht vooruit gaat en remt af voor een foto. Je kunt dit uitzetten in het pauzemenu.</p>
     ${touch?'':'<p>Op een aanraakscherm stuur je met de linkerduim en gebruik je de knoppen rechts. Veeg om rond te kijken.</p>'}`,
     run?pause:close)
 }
@@ -149,10 +167,14 @@ function pause(){
   menu('pause','Even pauze',`<div class="stack">
     ${button('resume','Verder spelen','play',true)}
     ${button('reset','Terug naar pad','pin')}
+    ${button('assist','Stuurhulp','pad')}
     ${button('again','Opnieuw','retry')}
     ${button('explain','Besturing','pad')}
     ${button('return','Hoofdmenu','home')}</div>`)
   el('resume').onclick=close
+  const assistance=()=>{el('assist').innerHTML=`${icon('pad')}Stuurhulp: ${options.assist?'aan':'uit'}`}
+  assistance()
+  el('assist').onclick=()=>{options.assist=!options.assist;save('assist',+options.assist);assistance()}
   el('again').onclick=()=>begin(level,false)
   el('reset').onclick=()=>{run.park();close()}
   el('explain').onclick=help
@@ -217,6 +239,8 @@ async function begin(chapter,morning=chapter===0){
   close()
   run?.dispose();run=null
   audio.init()
+  audio.hush()
+  el('greeting').hidden=true
   ready=false
   level=chapter
   phase=morning?'intro':'loading'
@@ -225,9 +249,13 @@ async function begin(chapter,morning=chapter===0){
   el('loading').hidden=morning
   introStart=performance.now()
   try{
-    if(!renderer)renderer=new WebGLRenderer({canvas:el('game'),antialias:true,powerPreference:'high-performance'})
+    if(!renderer){
+      renderer=new WebGLRenderer({canvas:el('game'),antialias:true,powerPreference:'high-performance'})
+      renderer.shadowMap.enabled=true
+      renderer.shadowMap.type=PCFSoftShadowMap
+    }
     if(!model)model=await marcel()
-    run=adventure(level,renderer,model,audio,finish)
+    run=adventure(level,renderer,model,audio,finish,options)
     resize()
     ready=true
     save('next',level)
@@ -259,8 +287,10 @@ function loop(now){
     avgFrame=.93*avgFrame+.07*raw
     if(++sampleCount>75){
       sampleCount=0
-      if(avgFrame>31 && renderScale>.68){
-        renderScale*=.82
+      const before=renderScale
+      if(avgFrame>32)renderScale=Math.max(.65,renderScale*.84)
+      else if(avgFrame<19)renderScale=Math.min(1,renderScale+.05)
+      if(renderScale!==before){
         resize()
       }
     }

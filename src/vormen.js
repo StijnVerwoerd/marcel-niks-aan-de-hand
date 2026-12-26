@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 export const { PI, sin, cos, abs, atan2, hypot, max, min } = Math
 export const { clamp, lerp, damp, smoothstep } = T.MathUtils
@@ -8,6 +9,9 @@ export const ice = 0xfff3cf
 export const flame = 0xed5327
 
 const cube = new T.BoxGeometry()
+const panel = new RoundedBoxGeometry(1,1,1,1,.135)
+const oval = new T.IcosahedronGeometry(.5,1)
+const hoop = new T.TorusGeometry(.449,.051,6,24)
 const ball = new T.DodecahedronGeometry(.5)
 const tube = new T.CylinderGeometry(.5,.5,1,12)
 const cone = new T.ConeGeometry(.52,1,7)
@@ -20,6 +24,8 @@ const axis = new T.Vector3()
 const rot = new T.Quaternion()
 const angles = new T.Euler()
 const point = new T.Vector3()
+const up = new T.Vector3(0,1,0)
+const line = new T.Vector3()
 
 export function group(parent, x=0, y=0, z=0) {
   const obj = new T.Group()
@@ -47,6 +53,15 @@ export class Parts {
     return this
   }
   box(...p) {return this.part(cube,...p)}
+  panel(...p) {return this.part(panel,...p)}
+  oval(...p) {return this.part(oval,...p)}
+  ring(...p) {return this.part(hoop,...p)}
+  rod(color,x,y,z,u,v,w,size) {
+    line.set(u-x,v-y,w-z)
+    const length=line.length()
+    angles.setFromQuaternion(rot.setFromUnitVectors(up,line.normalize()))
+    return this.barrel(color,(x+u)/2,(y+v)/2,(z+w)/2,size,length,size,angles.x,angles.y,angles.z)
+  }
   round(...p) {return this.part(ball,...p)}
   barrel(...p) {return this.part(tube,...p)}
   tip(...p) {return this.part(cone,...p)}
@@ -85,20 +100,42 @@ export function instances(parent, geo, points, material=paint) {
   return mesh
 }
 
+export function decal(parent,x,y,z,w,h,draw) {
+  const canvas=document.createElement('canvas')
+  canvas.width=256
+  canvas.height=Math.round(256*h/w)
+  const ctx=canvas.getContext('2d')
+  draw(ctx,canvas.width,canvas.height)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const plane=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}))
+  plane.position.set(x,y,z)
+  parent.add(plane)
+  return plane
+}
+
 export function shadow(parent,w,d,opacity=.34) {
-  const shade = new T.Mesh(new T.CircleGeometry(1,18),
-    new T.MeshBasicMaterial({color:0x301d30,transparent:true,opacity,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}))
+  const shade=decal(parent,0,0,0,2*w,2*d,(ctx,x,y)=>{
+    ctx.scale(x,y)
+    const fade=ctx.createRadialGradient(.5,.5,.1,.5,.5,.5)
+    fade.addColorStop(0,'#23112a')
+    fade.addColorStop(.45,'#281328ae')
+    fade.addColorStop(1,'#25182400')
+    ctx.fillStyle=fade
+    ctx.fillRect(0,0,1,1)
+  })
+  shade.material.opacity=opacity
   shade.rotation.x = -PI/2
-  shade.scale.set(w,d,1)
-  parent.add(shade)
   return shade
 }
 
 export function release(root) {
   const disposed = new Set()
   root.traverse(o => {
+    if (o.isLight) o.dispose?.()
     if (o.isInstancedMesh) o.dispose()
-    for (const resource of [o.geometry,o.material?.map,o.material]) {
+    for (const resource of [o.geometry,...(o.userData.variants||[]),o.material?.map,o.material]) {
       if (resource && resource !== paint && !disposed.has(resource)) {
         resource.dispose()
         disposed.add(resource)

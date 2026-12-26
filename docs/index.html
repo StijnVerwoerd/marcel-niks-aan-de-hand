@@ -10,7 +10,7 @@
   <link rel="icon" type="image/webp" href="beelden/lach.webp">
   <link rel="preload" as="font" href="bangers.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="barlow-condensed.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stijl.css?v=2">
+  <link rel="stylesheet" href="stijl.css?v=3">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -35,9 +35,10 @@
       <div class="sky"></div>
       <div class="dust"></div>
       <img class="drone" src="beelden/drone.svg" alt="">
-      <div class="marcel" aria-hidden="true">
+      <div class="marcel">
         <img class="body" src="beelden/avonturier.svg" alt="">
-        <img class="face" src="beelden/marcel.webp?v=2" alt="">
+        <button id="speak" class="face" aria-label="Laat Marcel iets zeggen"><img src="beelden/marcel.webp?v=2" alt=""></button>
+        <div id="greeting" class="pow" hidden><b></b></div>
         <svg class="shine" viewBox="0 0 100 90"><path d="M7 64L43 5l17 11zM23 70l58-33 10 21zM33 80l46-8-3 14z" stroke="#191822" fill="#ffce27" stroke-width="5" stroke-linejoin="round"/></svg>
       </div>
       <div class="grain"></div>
@@ -63,6 +64,7 @@
       <button id="skip" class="slab go">Overslaan <svg><use href="#i-play"/></svg></button>
     </div>
     <div id="hud" hidden>
+      <div id="wind" hidden></div>
       <div id="mission">
         <div id="place"></div>
         <div class="task"><b id="task"></b><span id="score"></span></div>
@@ -71,7 +73,11 @@
       <div id="banner" hidden><span></span><h2></h2></div>
       <div id="waypoint"><svg><use href="#i-pin"/></svg><span></span></div>
       <div id="tips"></div>
-      <div id="say" hidden><img alt="" src="beelden/lach.webp"><div></div></div>
+      <div id="print" hidden><img alt=""><span></span></div>
+      <div id="say" aria-live="polite" hidden>
+        <img alt="" src="beelden/lach.webp">
+        <div class="line"><div class="pow"><b></b></div><span></span></div>
+      </div>
       <div id="prompt" hidden></div>
       <div id="meter">
         <div><svg><use href="#i-bolt"/></svg><i id="energy"></i><b id="items"></b></div>
@@ -94,6 +100,6 @@
     <div id="loading" hidden><img src="beelden/grijns.webp" alt=""><b>Even opstarten…</b></div>
     <noscript>Schakel JavaScript in om Marcel op pad te sturen.</noscript>
   </main>
-  <script type="module" src="spel.js"></script>
+  <script type="module" src="spel.js?v=3"></script>
 </body>
 </html>

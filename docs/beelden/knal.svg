@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" preserveAspectRatio="none">
+  <defs>
+    <path id="burst" d="M37 67 7 39 68 45 45 14 112 31 130 10 151 27 202 4 200 24 264 7 248 30 339 10 309 38 373 35 345 64 375 73 337 89 370 113 314 112 336 145 277 126 241 150 232 132 179 153 165 130 112 148 121 130 54 146 72 117 7 131 38 103 5 88Z"/>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff776"/><stop offset=".59" stop-color="#ffce1d"/><stop offset="1" stop-color="#ff7123"/>
+    </linearGradient>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="6" cy="6" r="3" fill="#ef4b11" opacity=".33"/>
+    </pattern>
+  </defs>
+  <use href="#burst" fill="url(#gold)" stroke="#191822" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#burst" fill="url(#dots)"/>
+  <path d="M43 69 98 72 74 53 130 58 122 42 167 57 219 41 211 54 305 39 277 60 345 58 313 78 339 96 253 87 275 112 227 99 203 116 188 101 127 119 141 98 62 108 88 89Z" fill="#ffef82"/>
+</svg>
