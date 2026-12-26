@@ -21,7 +21,7 @@ img{display:block;-webkit-user-drag:none}
 .marcel{position:absolute;bottom:-1%;left:74%;transform:translateX(-46%);height:min(98%,71vw);aspect-ratio:840/960;filter:drop-shadow(.6vmin .3vmin #4a211b52)}
 .body{width:100%}
 .face{position:absolute;left:20.9%;top:4.4%;width:47.62%;transform-origin:50% 91%;animation:nod 7s ease-in-out infinite}
-@keyframes nod{0%,62%,100%{transform:rotate(3deg)}37%{transform:translateY(.86%) rotate(-1deg)}82%{transform:translateY(-.8%) rotate(5deg)}}
+@keyframes nod{0%,62%,100%{transform:rotate(0)}37%{transform:translateY(.86%) rotate(-1deg)}82%{transform:translateY(-.8%) rotate(1deg)}}
 .shine{position:absolute;width:13%;height:auto;left:81%;top:40%;animation:glow 4.5s ease-in-out infinite;transform-origin:10% 85%}
 @keyframes glow{0%,35%,60%,100%{transform:scale(1)}43%,52%{transform:scale(1.11)}47%{transform:scale(.91)}}
 .drone{position:absolute;width:min(14vw,23vh);left:53%;top:13%;transform:translateX(-50%) rotate(11deg);animation:hover 5s ease-in-out infinite}
